@@ -1,7 +1,25 @@
-import { colors } from '@/theme/colors';
 import { Stack } from 'expo-router';
+import {
+  useFonts,
+  Inter_400Regular,
+  Inter_500Medium,
+  Inter_700Bold,
+} from '@expo-google-fonts/inter';
+
+import { colors } from '@/theme/colors';
+import { Loading } from '@/components/Loading';
 
 export default function Layout() {
+  const [isFontLoaded] = useFonts({
+    Inter_400Regular,
+    Inter_500Medium,
+    Inter_700Bold,
+  });
+
+  if (!isFontLoaded) {
+    return <Loading />;
+  }
+
   return (
     <Stack
       screenOptions={{
