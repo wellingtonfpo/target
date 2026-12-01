@@ -4,9 +4,12 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { styles } from './style';
 import { colors } from '@/theme/colors';
 import { Separator } from '../Separator';
+import { Summary, SummaryProps } from '../Summary';
 
 export type HomeHeaderProps = {
   total: string;
+  input: SummaryProps;
+  output: SummaryProps;
 };
 
 type props = {
@@ -25,6 +28,19 @@ export function HomeHeader({ data }: props) {
       </View>
 
       <Separator color={colors.blue[400]} />
+
+      <View style={styles.summary}>
+        <Summary
+          data={data.input}
+          icon={{ name: 'arrow-up', color: colors.green[500] }}
+        />
+
+        <Summary
+          data={data.output}
+          icon={{ name: 'arrow-down', color: colors.red[400] }}
+          isLeft={true}
+        />
+      </View>
     </LinearGradient>
   );
 }
